@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha Spa — Digital Audit | Elite Consultant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:     #0a0a0a;
+  --bg1:    #111111;
+  --bg2:    #181818;
+  --bg3:    #1f1f1f;
+  --gold:   #c9a961;
+  --gold-l: #e2c97e;
+  --gold-b: rgba(201,169,97,0.28);
+  --gold-d: rgba(201,169,97,0.09);
+  --text:   #f0ece4;
+  --muted:  rgba(240,236,228,0.52);
+  --muted2: rgba(240,236,228,0.22);
+  --serif:  'Playfair Display', Georgia, serif;
+  --sans:   'Poppins', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #060606;
+  font-family: var(--sans);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.report {
+  width: 95%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 0 120px;
+}
+
+/* ── UTILITIES ── */
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  text-align: center;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(44px, 6vw, 72px);
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.0;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.section-title em { font-style: italic; color: var(--gold-l); }
+
+.label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.section-intro {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--muted);
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 64px;
+  line-height: 1.75;
+}
+
+.gold-rule {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  margin: 0 auto;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--gold-b);
+  margin: 100px 0;
+}
+
+/* ══════════════
+   COVER / HERO
+══════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 0 60px;
+  position: relative;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-b), transparent);
+}
+
+.hero-kicker {
+  font-size: 11px;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 48px;
+}
+
+.hero-name {
+  font-family: var(--serif);
+  font-size: clamp(80px, 14vw, 160px);
+  font-weight: 900;
+  color: var(--text);
+  line-height: 0.88;
+  letter-spacing: -4px;
+  display: block;
+}
+
+.hero-name-ar {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(44px, 7vw, 80px);
+  font-weight: 700;
+  color: var(--gold-l);
+  line-height: 1.2;
+  display: block;
+  margin-top: 12px;
+}
+
+.hero-tagline {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--muted);
+  margin-top: 32px;
+  letter-spacing: 2px;
+}
+
+.hero-divider {
+  width: 1px;
+  height: 64px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  margin: 48px auto;
+}
+
+/* META GRID */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--gold-b);
+  border-radius: 3px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 64px;
+}
+
+.meta-cell {
+  padding: 22px 28px;
+  border-right: 1px solid var(--gold-b);
+  text-align: center;
+}
+.meta-cell:last-child { border-right: none; }
+
+.meta-lbl {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.meta-val {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+/* HEALTH SCORE BAND */
+.health-band {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--gold-b);
+  border-radius: 3px;
+  padding: 36px 48px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 48px;
+  align-items: center;
+}
+
+.hs-big {
+  font-family: var(--serif);
+  font-size: 100px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1;
+}
+.hs-denom {
+  font-size: 22px;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+.hs-track {
+  height: 3px;
+  background: var(--bg3);
+  border-radius: 2px;
+  width: 100%;
+  margin: 16px 0;
+}
+.hs-fill {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-l));
+  width: 31%;
+}
+
+.hs-desc {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.hs-verdict {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--gold-l);
+  text-align: right;
+  line-height: 1.45;
+  max-width: 200px;
+}
+
+/* ══════════════
+   SECTION: AUDIT
+══════════════ */
+
+/* PLATFORM TABLE */
+.platform-table {
+  background: var(--bg1);
+  border: 1px solid var(--gold-b);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.pt-header {
+  display: grid;
+  grid-template-columns: 200px 1fr 80px 120px;
+  padding: 14px 32px;
+  border-bottom: 1px solid var(--gold-b);
+  background: var(--gold-d);
+}
+
+.pt-header span {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.pt-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 80px 120px;
+  align-items: center;
+  padding: 22px 32px;
+  border-bottom: 1px solid rgba(201,169,97,0.07);
+  gap: 24px;
+  transition: background 0.2s;
+}
+.pt-row:last-child { border-bottom: none; }
+.pt-row:hover { background: var(--bg2); }
+
+.pt-name {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pt-icon { font-size: 20px; }
+
+.bar-track {
+  height: 2px;
+  background: var(--bg3);
+  border-radius: 1px;
+}
+.bar-fill {
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-l));
+}
+
+.pt-score {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--gold-l);
+  text-align: center;
+}
+
+.pt-badge {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 5px 12px;
+  border: 1px solid var(--gold-b);
+  border-radius: 2px;
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+}
+.pt-badge.ok { color: var(--gold); border-color: rgba(201,169,97,.4); }
+
+/* STATS ROW */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--gold-b);
+  border: 1px solid var(--gold-b);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.stat-cell {
+  background: var(--bg1);
+  padding: 36px 28px;
+  text-align: center;
+}
+
+.stat-big {
+  font-family: var(--serif);
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.stat-lbl {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+}
+
+/* PROOF CARD */
+.proof-card {
+  background: var(--bg1);
+  border: 1px solid var(--gold-b);
+  border-radius: 3px;
+  padding: 40px 48px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.proof-big {
+  font-family: var(--serif);
+  font-size: 88px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1;
+}
+
+.proof-sub {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.proof-note {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1.7;
+  border-left: 2px solid var(--gold);
+  padding-left: 24px;
+}
+
+/* GAP CARDS */
+.gap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.gap-card {
+  background: var(--bg1);
+  border: 1px solid var(--gold-b);
+  border-top: 2px solid var(--gold);
+  border-radius: 3px;
+  padding: 32px 28px 36px;
+}
+
+.gap-ic { font-size: 32px; margin-bottom: 20px; display: block; }
+
+.gap-lbl {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.gap-title {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.gap-text {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ══════════════
+   SECTION: STRATEGY
+══════════════ */
+
+.steps-wrap {
+  background: var(--bg1);
+  border: 1px solid var(--gold-b);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.steps-head {
+  padding: 18px 40px;
+  border-bottom: 1px solid var(--gold-b);
+  background: var(--gold-d);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.step-row {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  padding: 32px 40px;
+  border-bottom: 1px solid rgba(201,169,97,0.07);
+  gap: 8px;
+}
+.step-row:last-child { border-bottom: none; }
+
+.step-ic { font-size: 34px; }
+
+.step-body { padding: 0 32px; }
+
+.step-num {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.step-title {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.step-text {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 300;
+  max-width: 560px;
+}
+
+.step-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.step-tag {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 6px 14px;
+  border: 1px solid var(--gold-b);
+  border-radius: 2px;
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* BEFORE / AFTER */
+.ba-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.ba-panel {
+  background: var(--bg1);
+  border: 1px solid var(--gold-b);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ba-head {
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--gold-b);
+  background: var(--gold-d);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.ba-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px;
+  border-bottom: 1px solid rgba(201,169,97,0.07);
+}
+.ba-row:last-child { border-bottom: none; }
+
+.ba-metric { font-size: 15px; color: var(--muted); font-weight: 300; }
+.ba-val {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.ba-val.gold { color: var(--gold-l); }
+
+/* ══════════════
+   SECTION: PACKAGE
+══════════════ */
+
+/* BIG NUM STRIP */
+.num-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--gold-b);
+  border: 1px solid var(--gold-b);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.num-cell {
+  background: var(--bg2);
+  padding: 44px 24px;
+  text-align: center;
+}
+
+.nc-lbl {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.nc-big {
+  font-family: var(--serif);
+  font-size: 80px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 0.95;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.nc-sub {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+/* SERVICE GRID */
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.svc-panel {
+  background: var(--bg1);
+  border: 1px solid var(--gold-b);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.svc-head {
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--gold-b);
+  background: var(--gold-d);
+}
+
+.svc-icon { font-size: 22px; }
+
+.svc-title {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.svc-list { list-style: none; padding: 8px 0; }
+
+.svc-list li {
+  font-size: 14px;
+  color: var(--text);
+  padding: 12px 28px;
+  position: relative;
+  border-bottom: 1px solid rgba(201,169,97,0.06);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.svc-list li:last-child { border-bottom: none; }
+
+.svc-list li::before {
+  content: '—';
+  color: var(--gold);
+  font-size: 12px;
+  margin-right: 10px;
+}
+
+/* CLOSING */
+.closing {
+  background: var(--bg2);
+  border: 1px solid var(--gold-b);
+  border-top: 2px solid var(--gold);
+  border-radius: 3px;
+  padding: 52px 60px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 60px;
+  align-items: center;
+}
+
+.closing-lbl {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.closing-q {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 32px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.closing-btn {
+  background: var(--gold);
+  color: #080808;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 18px 32px;
+  border-radius: 2px;
+  text-decoration: none;
+  display: block;
+  text-align: center;
+  margin-bottom: 10px;
+  white-space: nowrap;
+}
+
+.closing-domain {
+  font-size: 10px;
+  color: var(--muted2);
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+/* ── PAGE NAV FOOTER ── */
+.report-foot {
+  margin-top: 80px;
+  padding-top: 24px;
+  border-top: 1px solid var(--gold-b);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rf-brand {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.rf-note {
+  font-size: 10px;
+  color: var(--muted2);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .meta-grid { grid-template-columns: 1fr 1fr; }
+  .meta-cell:nth-child(2) { border-right: none; }
+  .meta-cell:nth-child(3) { border-top: 1px solid var(--gold-b); }
+  .health-band { grid-template-columns: 1fr; gap: 24px; }
+  .hs-verdict { text-align: left; }
+  .pt-header, .pt-row { grid-template-columns: 1fr 1fr 60px; }
+  .pt-header span:nth-child(2), .pt-badge { display: none; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .proof-card { grid-template-columns: 1fr; }
+  .gap-grid, .ba-grid, .svc-grid { grid-template-columns: 1fr; }
+  .num-strip { grid-template-columns: 1fr 1fr; }
+  .step-row { grid-template-columns: 1fr; }
+  .step-tags { flex-direction: row; flex-wrap: wrap; margin-top: 16px; }
+  .closing { grid-template-columns: 1fr; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="report">
+
+  <!-- ══════════ HERO ══════════ -->
+  <div class="hero">
+    <div class="hero-kicker">Digital Growth Audit &nbsp;·&nbsp; April 2026</div>
+
+    <div>
+      <span class="hero-name">Alpha Spa</span>
+      <span class="hero-name-ar">ألفا سبا</span>
+    </div>
+
+    <p class="hero-tagline">بيت الرفاهية والاسترخاء &nbsp;·&nbsp; Al Malqa, Riyadh</p>
+
+    <div class="hero-divider"></div>
+
+    <div class="meta-grid">
+      <div class="meta-cell">
+        <div class="meta-lbl">Business</div>
+        <div class="meta-val">Alpha Spa</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-lbl">Location</div>
+        <div class="meta-val">Al Malqa · Riyadh</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-lbl">Audit Date</div>
+        <div class="meta-val">April 2026</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-lbl">Prepared By</div>
+        <div class="meta-val">Elite Consultant</div>
+      </div>
+    </div>
+
+    <div class="health-band">
+      <div>
+        <div class="label">Digital Health Score</div>
+        <div>
+          <span class="hs-big">31</span>
+          <span class="hs-denom"> /100</span>
+        </div>
+      </div>
+      <div style="flex:1">
+        <div class="label">Overall Performance</div>
+        <div class="hs-track"><div class="hs-fill"></div></div>
+        <div class="hs-desc">
+          Strong offline reputation — 4.9 stars, 615 reviews.<br>
+          Digital visibility is near zero. Revenue is being left on the table every single day.
+        </div>
+      </div>
+      <div class="hs-verdict">
+        Strong offline.<br>
+        Invisible online.
+      </div>
+    </div>
+
+  </div>
+
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════ AUDIT ══════════ -->
+  <span class="eyebrow">What We Found</span>
+  <h2 class="section-title">Your Digital Presence <em>Today</em></h2>
+  <p class="section-intro">We audited every public-facing channel. Here's exactly where things stand — and why it's costing you customers every week.</p>
+
+  <!-- PLATFORM TABLE -->
+  <div class="platform-table">
+    <div class="pt-header">
+      <span>Platform</span>
+      <span>Health</span>
+      <span style="text-align:center">Score</span>
+      <span style="text-align:center">Status</span>
+    </div>
+    <div class="pt-row">
+      <div class="pt-name"><span class="pt-icon">📸</span> Instagram</div>
+      <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+      <div class="pt-score">40</div>
+      <div class="pt-badge">NO REELS</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-name"><span class="pt-icon">👻</span> Snapchat</div>
+      <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
+      <div class="pt-score">50</div>
+      <div class="pt-badge ok">ACTIVE ✓</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-name"><span class="pt-icon">🗺️</span> Google</div>
+      <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+      <div class="pt-score">80</div>
+      <div class="pt-badge ok">4.9 ★</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-name"><span class="pt-icon">👥</span> Facebook</div>
+      <div class="bar-track"><div class="bar-fill" style="width:10%"></div></div>
+      <div class="pt-score">10</div>
+      <div class="pt-badge">5 FOLLOWERS</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-name"><span class="pt-icon">🐦</span> X / Twitter</div>
+      <div class="bar-track"><div class="bar-fill" style="width:5%"></div></div>
+      <div class="pt-score">5</div>
+      <div class="pt-badge">NEVER POSTED</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-cell">
+      <span class="stat-big">1,761</span>
+      <span class="stat-lbl">IG Followers</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-big">615</span>
+      <span class="stat-lbl">Google Reviews</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-big">26</span>
+      <span class="stat-lbl">IG Posts Total</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-big">~0%</span>
+      <span class="stat-lbl">Comment Replies</span>
+    </div>
+  </div>
+
+  <!-- PROOF CARD -->
+  <div class="proof-card">
+    <div>
+      <div class="label">The Proof is Already There</div>
+      <div class="proof-big">4.9★</div>
+      <div class="proof-sub">Google Rating · Al Malqa, Riyadh</div>
+    </div>
+    <div class="proof-note">
+      People in Riyadh already trust Alpha Spa — 615 reviews and a 4.9 rating prove the experience is exceptional. The problem isn't quality. It's that potential customers can't find you before they book somewhere else.
+    </div>
+  </div>
+
+  <!-- GAPS -->
+  <div class="gap-grid">
+    <div class="gap-card">
+      <span class="gap-ic">📅</span>
+      <span class="gap-lbl">Content Gap</span>
+      <div class="gap-title">No Posting Cadence</div>
+      <div class="gap-text">0–1 posts per week. The last two Instagram posts were 8 weeks apart. The algorithm has effectively stopped showing the account to anyone outside your existing followers.</div>
+    </div>
+    <div class="gap-card">
+      <span class="gap-ic">💬</span>
+      <span class="gap-lbl">Engagement</span>
+      <div class="gap-title">No Community Response</div>
+      <div class="gap-text">Zero comment replies across all platforms. Every unanswered comment signals low engagement to the algorithm — suppressing organic reach every single day without you noticing.</div>
+    </div>
+    <div class="gap-card">
+      <span class="gap-ic">⭐</span>
+      <span class="gap-lbl">Social Proof</span>
+      <div class="gap-title">615 Reviews Sitting Idle</div>
+      <div class="gap-text">Not one five-star review has been repurposed, referenced, or celebrated in any social content. This is a gold mine left completely untouched — trust that could be converting new customers daily.</div>
+    </div>
+  </div>
+
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════ STRATEGY ══════════ -->
+  <span class="eyebrow">Growth Strategy</span>
+  <h2 class="section-title">The Customer <em>Acquisition Plan</em></h2>
+  <p class="section-intro">Four steps. Stranger to booked customer. Every week, on repeat.</p>
+
+  <div class="steps-wrap">
+    <div class="steps-head">From Stranger to Booked Customer · 4 Steps</div>
+
+    <div class="step-row">
+      <div class="step-ic">🎯</div>
+      <div class="step-body">
+        <div class="step-num">Step 01</div>
+        <div class="step-title">They Discover Alpha Spa</div>
+        <div class="step-text">A short video appears on their Instagram or Snapchat. They see the atmosphere, the treatment, the feeling. They stop scrolling.</div>
+      </div>
+      <div class="step-tags">
+        <span class="step-tag">INSTAGRAM</span>
+        <span class="step-tag">SNAPCHAT</span>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-ic">📲</div>
+      <div class="step-body">
+        <div class="step-num">Step 02</div>
+        <div class="step-title">They Book in One Tap</div>
+        <div class="step-text">The caption shows the service, the price, and a direct WhatsApp number. One tap — they're confirmed. No friction, no searching.</div>
+      </div>
+      <div class="step-tags">
+        <span class="step-tag">WHATSAPP CTA</span>
+        <span class="step-tag">DIRECT NUMBER</span>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-ic">⭐</div>
+      <div class="step-body">
+        <div class="step-num">Step 03</div>
+        <div class="step-title">They Trust You on Google</div>
+        <div class="step-text">They search "Alpha Spa Riyadh." They see 4.9 stars and an owner who responds to every review. That confirms the booking — and removes any remaining hesitation.</div>
+      </div>
+      <div class="step-tags">
+        <span class="step-tag">4.9★ RATING</span>
+        <span class="step-tag">OWNER REPLIES ✓</span>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-ic">🔁</div>
+      <div class="step-body">
+        <div class="step-num">Step 04</div>
+        <div class="step-title">They Come Back & Tell Others</div>
+        <div class="step-text">After the session, a review request is sent. Their five-star review becomes the next customer's reason to book. The loop repeats, compounding every month.</div>
+      </div>
+      <div class="step-tags">
+        <span class="step-tag">REVIEW REQUEST</span>
+        <span class="step-tag">WORD OF MOUTH</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ba-grid">
+    <div class="ba-panel">
+      <div class="ba-head">Without a Plan · Today</div>
+      <div class="ba-row">
+        <span class="ba-metric">Weekly reach</span>
+        <span class="ba-val">~500</span>
+      </div>
+      <div class="ba-row">
+        <span class="ba-metric">Audience</span>
+        <span class="ba-val">Existing followers only</span>
+      </div>
+      <div class="ba-row">
+        <span class="ba-metric">New bookings from social</span>
+        <span class="ba-val">Few · unpredictable</span>
+      </div>
+      <div class="ba-row">
+        <span class="ba-metric">Search visibility</span>
+        <span class="ba-val">Near zero</span>
+      </div>
+      <div class="ba-row">
+        <span class="ba-metric">Review momentum</span>
+        <span class="ba-val">Stagnant</span>
+      </div>
+    </div>
+
+    <div class="ba-panel">
+      <div class="ba-head">With Our Plan · Month 2+</div>
+      <div class="ba-row">
+        <span class="ba-metric">Weekly reach</span>
+        <span class="ba-val gold">10,000+</span>
+      </div>
+      <div class="ba-row">
+        <span class="ba-metric">Audience</span>
+        <span class="ba-val gold">Riyadh men · targeted</span>
+      </div>
+      <div class="ba-row">
+        <span class="ba-metric">New bookings from social</span>
+        <span class="ba-val gold">Consistent · every week</span>
+      </div>
+      <div class="ba-row">
+        <span class="ba-metric">Search visibility</span>
+        <span class="ba-val gold">Page 1 · Al Malqa</span>
+      </div>
+      <div class="ba-row">
+        <span class="ba-metric">Review momentum</span>
+        <span class="ba-val gold">+200 in 3 months</span>
+      </div>
+    </div>
+  </div>
+
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════ PACKAGE ══════════ -->
+  <span class="eyebrow">What We Deliver</span>
+  <h2 class="section-title">The Monthly <em>Growth Package</em></h2>
+  <p class="section-intro">We start here in month one — then scale with more videos and posts every month as momentum builds.</p>
+
+  <div class="num-strip">
+    <div class="num-cell">
+      <span class="nc-lbl">Videos</span>
+      <span class="nc-big">12</span>
+      <span class="nc-sub">IG · Snapchat</span>
+    </div>
+    <div class="num-cell">
+      <span class="nc-lbl">Posts</span>
+      <span class="nc-big">12</span>
+      <span class="nc-sub">All Platforms</span>
+    </div>
+    <div class="num-cell">
+      <span class="nc-lbl">Stories</span>
+      <span class="nc-big">40</span>
+      <span class="nc-sub">10 Every Week</span>
+    </div>
+    <div class="num-cell">
+      <span class="nc-lbl">Ad Campaigns</span>
+      <span class="nc-big" style="font-size:52px;line-height:1.1">Boosted</span>
+      <span class="nc-sub">Best content only</span>
+    </div>
+  </div>
+
+  <div class="svc-grid">
+    <div class="svc-panel">
+      <div class="svc-head">
+        <span class="svc-icon">📱</span>
+        <span class="svc-title">Content &amp; Social Media</span>
+      </div>
+      <ul class="svc-list">
+        <li>Short booking-first videos — no static images</li>
+        <li>Arabic captions with direct booking CTA on every post</li>
+        <li>Monthly content calendar — planned 4 weeks ahead</li>
+        <li>Daily DMs and comments managed</li>
+      </ul>
+    </div>
+
+    <div class="svc-panel">
+      <div class="svc-head">
+        <span class="svc-icon">⭐</span>
+        <span class="svc-title">Google &amp; Reputation</span>
+      </div>
+      <ul class="svc-list">
+        <li>Reply to all reviews — positive and negative</li>
+        <li>Post-session review requests sent to every customer</li>
+        <li>Google Posts published weekly</li>
+        <li>Target: 200+ new reviews in 3 months</li>
+      </ul>
+    </div>
+
+    <div class="svc-panel">
+      <div class="svc-head">
+        <span class="svc-icon">🚀</span>
+        <span class="svc-title">Paid Advertising</span>
+      </div>
+      <ul class="svc-list">
+        <li>Instagram Reels Boost on top content</li>
+        <li>Snapchat Ads targeting men in Riyadh</li>
+        <li>Facebook Meta Ads setup and management</li>
+        <li>Monthly performance and spend report</li>
+      </ul>
+    </div>
+
+    <div class="svc-panel">
+      <div class="svc-head">
+        <span class="svc-icon">🔧</span>
+        <span class="svc-title">Setup &amp; Account Management</span>
+      </div>
+      <ul class="svc-list">
+        <li>Booking funnel fixed across all platforms</li>
+        <li>X (Twitter) account fully reactivated</li>
+        <li>Facebook page rebuilt and optimized</li>
+        <li>Bi-weekly strategy call — you stay in control</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="closing">
+    <div>
+      <span class="closing-lbl">The Goal</span>
+      <div class="closing-q">
+        "More people discover Alpha Spa.<br>
+        More of them book. More come back."
+      </div>
+    </div>
+    <div>
+      <a class="closing-btn" href="https://eliteconsultantco.com">Let's Get Started</a>
+      <div class="closing-domain">eliteconsultantco.com</div>
+    </div>
+  </div>
+
+  <div class="report-foot">
+    <div class="rf-brand">Elite Consultant</div>
+    <div class="rf-note">Confidential · Alpha Spa · April 2026</div>
+  </div>
+
+</div><!-- /report -->
+
+</body>
+</html>
